@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kylian Mbappé | Official Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#050816;
+      --card:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.15);
+      --blue:#00c6ff;
+      --text:#ffffff;
+      --gray:#cbd5e1;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:var(--blue);
+      border-radius:10px;
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    h2{
+      font-size:42px;
+      margin-bottom:40px;
+      text-align:center;
+      color:white;
+      position:relative;
+    }
+
+    h2::after{
+      content:'';
+      width:100px;
+      height:4px;
+      background:var(--blue);
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-10px;
+      border-radius:10px;
+    }
+
+    /* Navbar */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:1000;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--blue);
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:var(--blue);
+    }
+
+    /* Hero */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      background:
+      linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero-content{
+      max-width:900px;
+      z-index:2;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .hero h1{
+      font-size:80px;
+      font-weight:800;
+      text-transform:uppercase;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:var(--blue);
+      text-shadow:0 0 25px var(--blue);
+    }
+
+    .hero p{
+      color:var(--gray);
+      font-size:20px;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      padding:16px 40px;
+      background:var(--blue);
+      color:#000;
+      border:none;
+      border-radius:50px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.4s;
+      text-decoration:none;
+      box-shadow:0 0 20px rgba(0,198,255,0.5);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 30px rgba(0,198,255,0.8);
+    }
+
+    /* Glass Cards */
+
+    .glass{
+      background:var(--card);
+      border:1px solid var(--border);
+      backdrop-filter:blur(14px);
+      border-radius:24px;
+      padding:30px;
+      transition:0.4s;
+    }
+
+    .glass:hover{
+      transform:translateY(-10px);
+      border-color:var(--blue);
+      box-shadow:0 0 25px rgba(0,198,255,0.25);
+    }
+
+    /* Bio */
+
+    .bio-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .bio-grid img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 0 30px rgba(0,198,255,0.3);
+    }
+
+    .bio-grid p{
+      color:var(--gray);
+      line-height:1.9;
+      font-size:17px;
+    }
+
+    /* Counters */
+
+    .stats-counter{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .counter-box{
+      text-align:center;
+    }
+
+    .counter-box h3{
+      font-size:52px;
+      color:var(--blue);
+      margin-bottom:10px;
+    }
+
+    /* Timeline */
+
+    .timeline{
+      position:relative;
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:50%;
+      width:4px;
+      height:100%;
+      background:var(--blue);
+      transform:translateX(-50%);
+    }
+
+    .timeline-item{
+      width:50%;
+      padding:20px 40px;
+      position:relative;
+    }
+
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-item::before{
+      content:'';
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:var(--blue);
+      border-radius:50%;
+      top:30px;
+      right:-10px;
+      box-shadow:0 0 15px var(--blue);
+    }
+
+    .timeline-item:nth-child(even)::before{
+      left:-10px;
+    }
+
+    /* Trophy */
+
+    .trophy-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .trophy-card{
+      text-align:center;
+    }
+
+    .trophy-card i{
+      font-size:50px;
+      color:gold;
+      margin-bottom:20px;
+    }
+
+    /* Gallery */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:20px;
+      transition:0.4s;
+      cursor:pointer;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 25px rgba(0,198,255,0.5);
+    }
+
+    /* News */
+
+    .news-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .news-card h3{
+      margin:20px 0;
+    }
+
+    .news-card p{
+      color:var(--gray);
+    }
+
+    /* Testimonials */
+
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .testimonial p{
+      color:var(--gray);
+      line-height:1.7;
+    }
+
+    .testimonial h4{
+      margin-top:20px;
+      color:var(--blue);
+    }
+
+    /* Contact */
+
+    .contact{
+      text-align:center;
+    }
+
+    .socials{
+      margin-top:30px;
+      display:flex;
+      justify-content:center;
+      gap:25px;
+    }
+
+    .socials a{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--card);
+      border:1px solid var(--border);
+      color:white;
+      font-size:24px;
+      transition:0.4s;
+    }
+
+    .socials a:hover{
+      background:var(--blue);
+      color:black;
+      transform:translateY(-8px);
+    }
+
+    footer{
+      padding:30px;
+      text-align:center;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Animation */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Responsive */
+
+    @media(max-width:992px){
+
+      .hero h1{
+        font-size:52px;
+      }
+
+      .bio-grid{
+        grid-template-columns:1fr;
+      }
+
+      .stats-counter{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .timeline::before{
+        left:10px;
+      }
+
+      .timeline-item{
+        width:100%;
+        left:0 !important;
+        padding-left:50px;
+        text-align:left !important;
+      }
+
+      .timeline-item::before{
+        left:0 !important;
+      }
+
+      nav ul{
+        display:none;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero h1{
+        font-size:40px;
+      }
+
+      section{
+        padding:80px 6%;
+      }
+
+      .stats-counter{
+        grid-template-columns:1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav>
+    <div class="logo">MBAPPÉ</div>
+
+    <ul>
+      <li><a href="#bio">Biography</a></li>
+      <li><a href="#timeline">Career</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#trophies">Trophies</a></li>
+      <li><a href="#gallery">Highlights</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>Kylian <span>Mbappé</span></h1>
+
+      <p>
+        Speed. Precision. Legacy.  
+        Experience the journey of one of football’s most electrifying superstars.
+      </p>
+
+      <a href="#bio" class="btn">Explore Career</a>
+    </div>
+
+  </section>
+
+  <!-- Biography -->
+
+  <section id="bio">
+
+    <h2>Player Biography</h2>
+
+    <div class="bio-grid">
+
+      <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop" alt="Mbappe">
+
+      <div class="glass">
+        <p>
+          Kylian Mbappé is a world-class French footballer renowned for his blistering pace,
+          elite finishing, and game-changing performances. Rising from AS Monaco to global
+          superstardom, Mbappé has dominated European football with consistency, intelligence,
+          and unmatched athleticism.
+        </p>
+
+        <br>
+
+        <p>
+          A FIFA World Cup winner and one of the sport’s most marketable icons, he represents
+          the modern evolution of football excellence — combining technical brilliance,
+          leadership, and relentless ambition.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Counters -->
+
+    <div class="stats-counter">
+
+      <div class="glass counter-box">
+        <h3 class="counter" data-target="320">0</h3>
+        <p>Career Goals</p>
+      </div>
+
+      <div class="glass counter-box">
+        <h3 class="counter" data-target="145">0</h3>
+        <p>Assists</p>
+      </div>
+
+      <div class="glass counter-box">
+        <h3 class="counter" data-target="28">0</h3>
+        <p>Trophies</p>
+      </div>
+
+      <div class="glass counter-box">
+        <h3 class="counter" data-target="75">0</h3>
+        <p>International Caps</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Timeline -->
+
+  <section id="timeline">
+
+    <h2>Career Timeline</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="glass">
+          <h3>2015 — AS Monaco Debut</h3>
+          <p>Professional breakthrough in Ligue 1.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="glass">
+          <h3>2017 — PSG Transfer</h3>
+          <p>Joined Paris Saint-Germain in a record transfer.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="glass">
+          <h3>2018 — FIFA World Cup Champion</h3>
+          <p>Won the World Cup with France at age 19.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="glass">
+          <h3>2022 — World Cup Golden Boot</h3>
+          <p>Scored a historic hat-trick in the final.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Statistics -->
+
+  <section id="stats">
+
+    <h2>Club Statistics</h2>
+
+    <div class="glass">
+      <canvas id="statsChart"></canvas>
+    </div>
+
+  </section>
+
+  <!-- International -->
+
+  <section>
+
+    <h2>International Achievements</h2>
+
+    <div class="trophy-grid">
+
+      <div class="glass trophy-card">
+        <i class="fa-solid fa-globe"></i>
+        <h3>FIFA World Cup</h3>
+        <p>Champion — 2018</p>
+      </div>
+
+      <div class="glass trophy-card">
+        <i class="fa-solid fa-medal"></i>
+        <h3>UEFA Nations League</h3>
+        <p>Winner — 2021</p>
+      </div>
+
+      <div class="glass trophy-card">
+        <i class="fa-solid fa-futbol"></i>
+        <h3>World Cup Golden Boot</h3>
+        <p>2022</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Trophy Cabinet -->
+
+  <section id="trophies">
+
+    <h2>Trophy Cabinet</h2>
+
+    <div class="trophy-grid">
+
+      <div class="glass trophy-card">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Ligue 1 Titles</h3>
+        <p>Multiple Championships</p>
+      </div>
+
+      <div class="glass trophy-card">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>French Cups</h3>
+        <p>Domestic Dominance</p>
+      </div>
+
+      <div class="glass trophy-card">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Golden Boy Award</h3>
+        <p>Elite Young Talent</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Gallery -->
+
+  <section id="gallery">
+
+    <h2>Match Highlights Gallery</h2>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- News -->
+
+  <section id="news">
+
+    <h2>Latest News</h2>
+
+    <div class="news-grid">
+
+      <div class="glass news-card">
+        <h3>Mbappé Scores Hat-Trick</h3>
+        <p>
+          Another legendary performance lights up European football.
+        </p>
+      </div>
+
+      <div class="glass news-card">
+        <h3>Champions League Heroics</h3>
+        <p>
+          Fans celebrate another world-class display under the lights.
+        </p>
+      </div>
+
+      <div class="glass news-card">
+        <h3>Record Breaking Season</h3>
+        <p>
+          Mbappé continues rewriting football history with elite numbers.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Testimonials -->
+
+  <section>
+
+    <h2>Fan Testimonials</h2>
+
+    <div class="testimonials">
+
+      <div class="glass testimonial">
+        <p>
+          “Watching Mbappé play feels like witnessing the future of football.”
+        </p>
+        <h4>— Football Analyst</h4>
+      </div>
+
+      <div class="glass testimonial">
+        <p>
+          “His speed and composure are simply unreal.”
+        </p>
+        <h4>— PSG Fan</h4>
+      </div>
+
+      <div class="glass testimonial">
+        <p>
+          “A generational player with limitless potential.”
+        </p>
+        <h4>— Sports Journalist</h4>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact">
+
+    <h2>Contact & Socials</h2>
+
+    <div class="glass contact">
+
+      <p>
+        Connect with Kylian Mbappé across official social media platforms.
+      </p>
+
+      <div class="socials">
+
+        <a href="#"><i class="fab fa-instagram"></i></a>
+
+        <a href="#"><i class="fab fa-twitter"></i></a>
+
+        <a href="#"><i class="fab fa-facebook"></i></a>
+
+        <a href="#"><i class="fab fa-youtube"></i></a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Kylian Mbappé Portfolio Website | Premium Sports UI Concept
+  </footer>
+
+  <!-- JavaScript -->
+
+  <script>
+
+    // Animated Counters
+
+    const counters = document.querySelectorAll('.counter');
+
+    counters.forEach(counter => {
+
+      counter.innerText = '0';
+
+      const updateCounter = () => {
+
+        const target = +counter.getAttribute('data-target');
+        const c = +counter.innerText;
+
+        const increment = target / 100;
+
+        if(c < target){
+          counter.innerText = `${Math.ceil(c + increment)}`;
+          setTimeout(updateCounter,20);
+        } else {
+          counter.innerText = target;
+        }
+
+      };
+
+      updateCounter();
+
+    });
+
+    // Statistics Chart
+
+    const ctx = document.getElementById('statsChart');
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Monaco', 'PSG', 'France'],
+        datasets: [{
+          label: 'Goals',
+          data: [27, 256, 48],
+          borderWidth: 1
+        },
+        {
+          label: 'Assists',
+          data: [16, 110, 29],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive:true,
+        plugins:{
+          legend:{
+            labels:{
+              color:'white'
+            }
+          }
+        },
+        scales:{
+          x:{
+            ticks:{
+              color:'white'
+            }
+          },
+          y:{
+            ticks:{
+              color:'white'
+            }
+          }
+        }
+      }
+    });
+
+  </script>
+
+</body>
+</html>
